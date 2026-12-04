@@ -2651,7 +2651,7 @@ export const TribusView: React.FC<TribusViewProps> = ({
               </button>
             </div>
           ) : (
-            <div className="flex items-stretch gap-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {tribuRodadas.map((rodada) => {
                 const isSelected = activeRodada?.id === rodada.id;
                 const rodadaProposals = routeProposals.filter(p => {
@@ -2667,39 +2667,35 @@ export const TribusView: React.FC<TribusViewProps> = ({
                   <button
                     key={rodada.id}
                     onClick={() => setSelectedRodadaId(rodada.id)}
-                    className={`text-left px-4 py-3 border border-[#1A1918]/10 rounded-2xl transition-all duration-150 flex items-center gap-3 shrink-0 active:shadow-none ${
+                    className={`group relative text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex items-center gap-3 shrink-0 active:scale-[0.98] ${
                       isSelected
-                        ? 'bg-[#E6332A] text-white shadow-sm'
-                        : 'bg-[#FAF6ED] hover:bg-[#F4EEDB] text-[#1A1918] shadow-sm'
+                        ? 'bg-[#1A1918] text-[#FAF6ED] border-[#1A1918] shadow-sm'
+                        : 'bg-[#FAF6ED] hover:bg-[#F4EEDB] text-[#1A1918] border-[#1A1918]/15 shadow-sm'
                     }`}
                   >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className={`text-xs font-mono font-semibold ${
-                          isSelected ? 'text-white' : 'text-[#1A1918]'
+                    {/* Badge de calendario con día y mes */}
+                    <div className={`flex flex-col items-center justify-center px-2 py-1 rounded-lg border text-center min-w-[48px] shrink-0 ${
+                      isSelected
+                        ? 'bg-[#E6332A] text-white border-white/20'
+                        : 'bg-[#F4EEDB] text-[#1A1918] border-[#1A1918]/10'
+                    }`}>
+                      <Calendar className="w-3 h-3 mb-0.5 opacity-80" />
+                      <span className="text-[11px] font-mono font-bold leading-none">
+                        {formatHumanDate(rodada.startDate, rodada.endDate, false)}
+                      </span>
+                    </div>
+
+                    {/* Texto informativo de la rodada */}
+                    <div className="min-w-0 pr-1">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`text-[10px] font-mono uppercase tracking-wider font-bold ${
+                          isSelected ? 'text-[#F7B32B]' : 'text-[#E06423]'
                         }`}>
-                          {formatHumanDate(rodada.startDate, rodada.endDate, true)}
+                          {isConfirmed ? 'Confirmada' : `${rodadaProposals.length} ${rodadaProposals.length === 1 ? 'propuesta' : 'propuestas'}`}
                         </span>
-                        {isConfirmed ? (
-                          <span className={`text-[9px] font-mono uppercase font-semibold px-1.5 py-0.5 rounded border ${
-                            isSelected 
-                              ? 'bg-white/25 border-white text-white' 
-                              : 'bg-emerald-100 border-[#1A1918]/10 text-emerald-900'
-                          }`}>
-                            Confirmada
-                          </span>
-                        ) : (
-                          <span className={`text-[9px] font-mono uppercase font-semibold px-1.5 py-0.5 rounded border ${
-                            isSelected 
-                              ? 'bg-white/20 border-white text-white' 
-                              : 'bg-[#F7B32B] border-[#1A1918]/10 text-[#1A1918]'
-                          }`}>
-                            {rodadaProposals.length} {rodadaProposals.length === 1 ? 'ruta' : 'rutas'}
-                          </span>
-                        )}
                       </div>
-                      <p className={`text-xs font-sans font-semibold line-clamp-2 mt-1 break-words leading-snug ${
-                        isSelected ? 'text-white' : 'text-[#1A1918]'
+                      <p className={`text-xs font-sans font-semibold truncate max-w-[210px] sm:max-w-xs mt-0.5 ${
+                        isSelected ? 'text-[#FAF6ED]' : 'text-[#1A1918]'
                       }`}>
                         {rodada.title}
                       </p>
@@ -2847,28 +2843,31 @@ export const TribusView: React.FC<TribusViewProps> = ({
                       </div>
 
                       {/* Card Bottom: Collaborative Voting Toolbar */}
-                      <div className="p-3 bg-[#F4EEDB] border-t border-[#1A1918]/10 flex flex-col gap-2">
+                      {/* Barra de Acciones y Votación Unificada */}
+                      <div className="p-2.5 sm:p-3 bg-[#F4EEDB] border-t border-[#1A1918]/10 flex flex-col gap-2">
                         
-                        {/* Row 1: Votes, Comments, Share & Confirm */}
-                        <div className="flex items-center justify-between gap-1.5 flex-wrap">
-                          {/* Left: Thumbs Up & Thumbs Down Buttons + Net Score */}
-                          <div className="flex items-center gap-1.5 shrink-0">
+                        {/* Fila principal: Votos a la izquierda, Acciones clave a la derecha */}
+                        <div className="flex items-center justify-between gap-1.5">
+                          {/* Bloque de votación compacto tipo pastilla */}
+                          <div className="inline-flex items-center bg-[#FAF6ED] border border-[#1A1918]/15 rounded-xl p-0.5 shadow-sm">
                             {/* Upvote button */}
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
                                 voteRoute(proposal.id);
                               }}
-                              className={`px-2.5 py-1.5 border border-[#1A1918]/10 rounded-xl text-xs font-mono font-semibold flex items-center gap-1.5 transition-all ${
+                              className={`px-2 py-1 rounded-lg text-xs font-mono font-semibold flex items-center gap-1 transition-all ${
                                 hasUpvoted
-                                  ? 'bg-[#F7B32B] text-[#1A1918] shadow-none '
-                                  : 'bg-[#FAF6ED] text-[#1A1918] shadow-sm hover:bg-[#F7B32B] active:shadow-none'
+                                  ? 'bg-[#F7B32B] text-[#1A1918]'
+                                  : 'text-[#1A1918] hover:bg-[#F4EEDB]'
                               }`}
-                              title="Votar a favor (Manita arriba)"
+                              title="Votar a favor"
                             >
                               <ThumbsUp className={`w-3.5 h-3.5 ${hasUpvoted ? 'fill-[#1A1918]' : ''}`} />
                               <span>{upvotesCount}</span>
                             </button>
+
+                            <div className="w-[1px] h-3.5 bg-[#1A1918]/15 mx-0.5" />
 
                             {/* Downvote button */}
                             <button
@@ -2876,38 +2875,38 @@ export const TribusView: React.FC<TribusViewProps> = ({
                                 e.stopPropagation();
                                 downvoteRoute(proposal.id);
                               }}
-                              className={`px-2 py-1.5 border border-[#1A1918]/10 rounded-xl text-xs font-mono font-semibold flex items-center gap-1 transition-all ${
+                              className={`px-2 py-1 rounded-lg text-xs font-mono font-semibold flex items-center gap-1 transition-all ${
                                 hasDownvoted
-                                  ? 'bg-[#E6332A] text-white shadow-none '
-                                  : 'bg-[#FAF6ED] text-[#1A1918] shadow-sm hover:bg-[#E6332A] hover:text-white active:shadow-none'
+                                  ? 'bg-[#E6332A] text-white'
+                                  : 'text-[#1A1918]/70 hover:bg-[#F4EEDB] hover:text-[#1A1918]'
                               }`}
-                              title="Votar en contra (Manita abajo)"
+                              title="Votar en contra"
                             >
                               <ThumbsDown className={`w-3.5 h-3.5 ${hasDownvoted ? 'fill-white' : ''}`} />
                               <span>{downvotesCount}</span>
                             </button>
 
-                            {/* Net score */}
-                            <span className={`text-xs font-mono font-semibold px-2 py-1 rounded-md border border-[#1A1918]/10 ${
-                              netScore > 0 
-                                ? 'bg-[#FAF6ED] text-[#E06423] shadow-sm' 
-                                : netScore < 0 
-                                ? 'bg-[#FAF6ED] text-[#E6332A] shadow-sm' 
-                                : 'bg-[#FAF6ED] text-[#1A1918]/60'
-                            }`}>
-                              {netScore > 0 ? `+${netScore}` : netScore}
-                            </span>
+                            {netScore !== 0 && (
+                              <>
+                                <div className="w-[1px] h-3.5 bg-[#1A1918]/15 mx-0.5" />
+                                <span className={`px-1.5 py-0.5 text-[11px] font-mono font-bold ${
+                                  netScore > 0 ? 'text-[#E06423]' : 'text-[#E6332A]'
+                                }`}>
+                                  {netScore > 0 ? `+${netScore}` : netScore}
+                                </span>
+                              </>
+                            )}
                           </div>
 
-                          {/* Right: Comments, WhatsApp Share & Confirm */}
-                          <div className="flex items-center gap-1.5 ml-auto">
+                          {/* Acciones principales: Comentarios, Compartir y Confirmar */}
+                          <div className="flex items-center gap-1.5 shrink-0">
                             {/* Comments Button */}
                             <button
                               onClick={() => setDetailProposalId(proposal.id)}
-                              className="px-2.5 py-1.5 bg-[#FAF6ED] hover:bg-[#F4EEDB] text-[#1A1918] border border-[#1A1918]/10 shadow-sm rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all active:shadow-none"
-                              title="Ver detalle y comentarios"
+                              className="h-8 px-2.5 bg-[#FAF6ED] hover:bg-[#F4EEDB] text-[#1A1918] border border-[#1A1918]/15 shadow-sm rounded-xl text-xs font-mono font-bold flex items-center gap-1.5 transition-all"
+                              title="Ver comentarios"
                             >
-                              <MessageSquare className="w-3.5 h-3.5 text-[#1A1918]" />
+                              <MessageSquare className="w-3.5 h-3.5 text-[#1A1918]/70" />
                               <span>{proposal.comments?.length || 0}</span>
                             </button>
 
@@ -2918,11 +2917,11 @@ export const TribusView: React.FC<TribusViewProps> = ({
                                 e.stopPropagation();
                                 setSharingProposal(proposal);
                               }}
-                              className="px-2.5 py-1.5 bg-[#FAF6ED] hover:bg-[#25D366]/15 text-[#1A1918] hover:text-[#128C7E] border border-[#1A1918]/10 shadow-sm rounded-xl text-xs font-mono font-bold flex items-center gap-1 transition-all active:shadow-none"
-                              title="Compartir ruta por WhatsApp al grupo"
+                              className="h-8 px-2.5 bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#128C7E] border border-[#25D366]/30 shadow-sm rounded-xl text-xs font-sans font-semibold flex items-center gap-1.5 transition-all"
+                              title="Compartir ruta por WhatsApp"
                             >
-                              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                              <span className="hidden sm:inline text-[11px] font-sans font-semibold">Compartir</span>
+                              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                              <span className="hidden sm:inline text-xs">WhatsApp</span>
                             </button>
 
                             {/* Confirmar como Oficial / Rodada Ganadora */}
@@ -2934,7 +2933,7 @@ export const TribusView: React.FC<TribusViewProps> = ({
                                     e.stopPropagation();
                                     unlockWinningRoute(activeRodada.id);
                                   }}
-                                  className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white border border-[#1A1918]/10 shadow-sm rounded-xl text-[10px] font-sans font-semibold uppercase tracking-wider flex items-center gap-1 transition-all"
+                                  className="h-8 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white border border-[#1A1918]/10 shadow-sm rounded-xl text-[10px] font-sans font-bold uppercase tracking-wider flex items-center gap-1 transition-all"
                                   title="Rodada confirmada. Clic para reabrir votación"
                                 >
                                   <Check className="w-3 h-3 stroke-[3]" />
@@ -2947,7 +2946,7 @@ export const TribusView: React.FC<TribusViewProps> = ({
                                     e.stopPropagation();
                                     handleLockRoute(proposal.id);
                                   }}
-                                  className="px-2.5 py-1.5 bg-[#E6332A] hover:bg-[#d02c24] text-white border border-[#1A1918]/10 shadow-sm rounded-xl text-[10px] font-sans font-semibold uppercase tracking-wider flex items-center gap-1 transition-all active:shadow-none"
+                                  className="h-8 px-3 bg-[#E6332A] hover:bg-[#d02c24] text-white border border-[#1A1918]/10 shadow-sm rounded-xl text-[10px] font-sans font-bold uppercase tracking-wider flex items-center gap-1 transition-all"
                                   title="Confirmar esta opción como la rodada oficial"
                                 >
                                   <Check className="w-3 h-3 stroke-[3]" />
@@ -2958,56 +2957,62 @@ export const TribusView: React.FC<TribusViewProps> = ({
                           </div>
                         </div>
 
-                        {/* Row 2: Secondary creator/admin actions */}
+                        {/* Fila secundaria: Herramientas de gestión limpias y compactas */}
                         {(isCreatorOrAdmin || proposal.proposedByUserId === currentUser.id || proposal.proposedByName?.toLowerCase().trim() === currentUser.name?.toLowerCase().trim() || currentUser.handle === '@patricio') && (
-                          <div className="flex items-center justify-end gap-1.5 pt-1.5 border-t border-[#1A1918]/10">
-                            {isCreatorOrAdmin && (
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  if (window.confirm(`¿Confirmas que ya rodaron "${proposal.title}"?\n\nSe moverá a la pestaña "Historial".`)) {
-                                    archiveRouteProposal(proposal.id);
-                                    setNotificationToast(`Ruta "${proposal.title}" archivada en el Historial.`);
-                                    setTimeout(() => setNotificationToast(null), 3500);
-                                  }
-                                }}
-                                className="px-2 py-1 bg-[#FAF6ED] hover:bg-emerald-50 text-stone-600 hover:text-emerald-700 border border-[#1A1918]/10 rounded-lg transition-all shadow-sm text-[10px] font-mono flex items-center gap-1"
-                                title="Marcar como ya rodada y guardar en Historial"
-                              >
-                                <Check className="w-3 h-3 text-emerald-600" />
-                                <span>Ya rodada</span>
-                              </button>
-                            )}
+                          <div className="flex items-center justify-between pt-1.5 border-t border-[#1A1918]/10 text-[11px]">
+                            <span className="text-[10px] font-sans text-[#1A1918]/50 italic">
+                              Opciones de ruta
+                            </span>
 
-                            {(proposal.proposedByUserId === currentUser.id || proposal.proposedByName?.toLowerCase().trim() === currentUser.name?.toLowerCase().trim() || currentUser.handle === '@patricio') && (
-                              <>
+                            <div className="flex items-center gap-1">
+                              {isCreatorOrAdmin && (
                                 <button
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    setEditingProposal(proposal);
-                                  }}
-                                  className="p-1.5 bg-[#FAF6ED] hover:bg-[#F7B32B] text-[#1A1918]/70 hover:text-[#1A1918] border border-[#1A1918]/10 rounded-lg transition-all shadow-sm active:shadow-none"
-                                  title="Editar tu propuesta"
-                                >
-                                  <Pencil className="w-3 h-3" />
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    if (window.confirm(`¿Seguro que deseas eliminar la propuesta "${proposal.title}"?`)) {
-                                      deleteRouteProposal(proposal.id);
+                                    if (window.confirm(`¿Confirmas que ya rodaron "${proposal.title}"?\n\nSe moverá a la pestaña "Historial".`)) {
+                                      archiveRouteProposal(proposal.id);
+                                      setNotificationToast(`Ruta "${proposal.title}" archivada en el Historial.`);
+                                      setTimeout(() => setNotificationToast(null), 3500);
                                     }
                                   }}
-                                  className="p-1.5 bg-[#FAF6ED] hover:bg-[#E6332A] text-[#1A1918]/60 hover:text-white border border-[#1A1918]/10 rounded-lg transition-all shadow-sm active:shadow-none"
-                                  title="Eliminar tu propuesta"
+                                  className="px-2 py-0.5 bg-[#FAF6ED] hover:bg-emerald-50 text-stone-600 hover:text-emerald-700 border border-[#1A1918]/10 rounded-lg transition-all text-[10px] font-sans font-medium flex items-center gap-1"
+                                  title="Marcar como ya rodada"
                                 >
-                                  <Trash2 className="w-3 h-3" />
+                                  <Check className="w-3 h-3 text-emerald-600" />
+                                  <span>Ya rodada</span>
                                 </button>
-                              </>
-                            )}
+                              )}
+
+                              {(proposal.proposedByUserId === currentUser.id || proposal.proposedByName?.toLowerCase().trim() === currentUser.name?.toLowerCase().trim() || currentUser.handle === '@patricio') && (
+                                <>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      setEditingProposal(proposal);
+                                    }}
+                                    className="p-1 bg-[#FAF6ED] hover:bg-[#F7B32B] text-[#1A1918]/70 hover:text-[#1A1918] border border-[#1A1918]/10 rounded-lg transition-all"
+                                    title="Editar propuesta"
+                                  >
+                                    <Pencil className="w-3 h-3" />
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      if (window.confirm(`¿Seguro que deseas eliminar la propuesta "${proposal.title}"?`)) {
+                                        deleteRouteProposal(proposal.id);
+                                      }
+                                    }}
+                                    className="p-1 bg-[#FAF6ED] hover:bg-[#E6332A] text-[#1A1918]/60 hover:text-white border border-[#1A1918]/10 rounded-lg transition-all"
+                                    title="Eliminar propuesta"
+                                  >
+                                    <Trash2 className="w-3 h-3" />
+                                  </button>
+                                </>
+                              )}
+                            </div>
                           </div>
                         )}
                       </div>
