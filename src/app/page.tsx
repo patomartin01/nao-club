@@ -58,6 +58,14 @@ export default function Home() {
     if (typeof window === 'undefined') return;
     try {
       const urlParams = new URLSearchParams(window.location.search);
+      const tabParam = urlParams.get('tab');
+      const tribuParam = urlParams.get('tribu');
+      if (tabParam === 'tribus' || tribuParam) {
+        setActiveNavTab('tribus');
+      } else if (tabParam) {
+        setActiveNavTab(tabParam as any);
+      }
+
       const param = urlParams.get('piloto') || urlParams.get('pilot');
       if (param) {
         setTargetPilotParam(param);

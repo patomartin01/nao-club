@@ -373,24 +373,22 @@ export const RouteTacticalMapCard: React.FC<RouteTacticalMapCardProps> = ({
 
       {/* Badges superiores tipo sello postal / placa mecánica */}
       {showOverlayBadges && (
-        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 gap-2">
+        <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 gap-1.5 flex-wrap">
           {isWinner ? (
-            <span className="text-[9px] font-mono uppercase font-semibold px-2.5 py-1 bg-[#E6332A] text-white border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1">
-              <span></span>
+            <span className="text-[9px] font-mono uppercase font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#E6332A] text-white border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1 shrink-0">
               <span>RUTA SELECCIONADA</span>
             </span>
           ) : isLeader ? (
-            <span className="text-[9px] font-mono uppercase font-semibold px-2.5 py-1 bg-[#F7B32B] text-[#1A1918] border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1">
-              <span></span>
+            <span className="text-[9px] font-mono uppercase font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#F7B32B] text-[#1A1918] border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1 shrink-0">
               <span>#1 LÍDER EN APOYO</span>
             </span>
           ) : (
-            <span className="text-[9px] font-mono uppercase font-semibold px-2.5 py-1 bg-[#FAF6ED] text-[#1A1918] border border-[#1A1918]/10 shadow-sm rounded-md">
+            <span className="text-[9px] font-mono uppercase font-semibold px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#FAF6ED] text-[#1A1918] border border-[#1A1918]/10 shadow-sm rounded-md shrink-0">
               OPCIÓN #{typeof optionIndex === 'number' ? optionIndex + 1 : 1}
             </span>
           )}
 
-          <span className="text-[9px] font-mono uppercase px-2.5 py-1 bg-[#FAF6ED] border border-[#1A1918]/10 text-[#1A1918] font-semibold shadow-sm rounded-md flex items-center gap-1.5">
+          <span className="text-[9px] font-mono uppercase px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#FAF6ED] border border-[#1A1918]/10 text-[#1A1918] font-semibold shadow-sm rounded-md flex items-center gap-1 shrink-0">
             <span>{proposal.totalKm} KM</span>
             <span className="text-[#1A1918]/30">•</span>
             <span className="text-[#1A1918]/70 font-semibold" title="Asfalto">
@@ -407,7 +405,7 @@ export const RouteTacticalMapCard: React.FC<RouteTacticalMapCardProps> = ({
       {/* Destino y Dificultad al pie del mapa */}
       {showOverlayBadges && (
         <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none z-10 gap-2">
-          <span className="text-[11px] font-mono font-semibold text-[#1A1918] bg-[#FAF6ED]/95 px-2.5 py-0.5 border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1.5 truncate max-w-[220px]">
+          <span className="min-w-0 flex-1 text-[11px] font-mono font-semibold text-[#1A1918] bg-[#FAF6ED]/95 px-2.5 py-0.5 border border-[#1A1918]/10 shadow-sm rounded-md flex items-center gap-1.5 truncate">
             <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: palette.trailColor }} />
             <span className="truncate">{proposal.destination}</span>
           </span>
